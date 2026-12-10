@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Autonomía G3</title>
+<title>Autonomía Patineta</title>
 <meta name="theme-color" content="#0f1115">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Autonomía G3">
+<meta name="apple-mobile-web-app-title" content="Autonomía">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-192.png">
 <link rel="manifest" href="manifest.json">
@@ -21,36 +21,69 @@
   html, body { margin: 0; background: var(--bg); color: var(--text);
     font: 17px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
   body { padding: env(safe-area-inset-top) 0 calc(76px + env(safe-area-inset-bottom)); }
-  header { padding: 18px 18px 6px; }
+  header { padding: 18px 18px 6px; max-width: 560px; margin: 0 auto; }
   header h1 { margin: 0; font-size: 26px; }
-  header p { margin: 2px 0 0; color: var(--muted); font-size: 14px; }
+  .model-chip { display: inline-flex; align-items: center; gap: 6px; margin-top: 6px; padding: 6px 12px;
+    background: #1f2430; border: 1px solid var(--line); border-radius: 99px; color: var(--text); font-size: 14px; }
+  .model-chip b { color: var(--accent); font-weight: 600; }
   main { padding: 8px 14px 20px; max-width: 560px; margin: 0 auto; }
   section.view { display: none; }
   section.view.active { display: block; }
   .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 16px; margin-bottom: 14px; }
   .card h2 { margin: 0 0 12px; font-size: 17px; color: var(--muted); font-weight: 600; }
-  label { display: block; font-size: 14px; color: var(--muted); margin: 12px 0 6px; }
-  input, select, textarea { width: 100%; font-size: 20px; padding: 12px 14px; color: var(--text);
+  label { display: block; font-size: 14px; color: var(--muted); margin: 14px 0 6px; }
+  .card > label:first-child, .card > .field:first-child label { margin-top: 0; }
+  input, select { width: 100%; font-size: 20px; padding: 12px 14px; color: var(--text);
     background: #11141a; border: 1px solid var(--line); border-radius: 12px; outline: none; -webkit-appearance: none; }
-  input:focus, select:focus, textarea:focus { border-color: var(--accent); }
+  input:focus, select:focus { border-color: var(--accent); }
+  input.invalid { border-color: var(--bad); background: rgba(255,90,95,.08); }
+  .err { display: none; color: var(--bad); font-size: 13px; margin-top: 6px; }
+  .err.show { display: block; }
+  .hint { font-size: 12px; color: var(--muted); margin-top: 6px; }
   .row { display: flex; gap: 10px; }
   .row > div { flex: 1; min-width: 0; }
+
+  /* Campo con ícono grande */
+  .bigfield { display: flex; align-items: center; gap: 14px; }
+  .bigfield .ico { flex: 0 0 64px; height: 64px; display: flex; align-items: center; justify-content: center;
+    background: #11141a; border: 1px solid var(--line); border-radius: 14px; }
+  .bigfield .box { flex: 1; min-width: 0; }
+  .bigfield .box label { margin-top: 0; font-size: 15px; color: var(--text); font-weight: 600; }
+  .unit-wrap { position: relative; }
+  .unit-wrap input { padding-right: 52px; font-size: 24px; font-weight: 700; }
+  .unit-wrap input::placeholder { font-size: 16px; font-weight: 400; }
+  .unit-wrap .unit { position: absolute; right: 14px; top: 50%; transform: translateY(-50%); color: var(--muted); font-size: 18px; pointer-events: none; }
+  .sep { height: 1px; background: var(--line); margin: 16px 0; }
+
   .seg { display: flex; background: #11141a; border: 1px solid var(--line); border-radius: 12px; padding: 4px; gap: 4px; }
   .seg button { flex: 1; font-size: 16px; padding: 10px 6px; border: 0; border-radius: 9px; background: transparent; color: var(--muted); }
   .seg button.on { background: var(--accent); color: #fff; font-weight: 600; }
+  .seg button small { display: block; font-size: 11px; font-weight: 400; opacity: .8; }
   .btn { width: 100%; font-size: 18px; font-weight: 600; padding: 15px; border: 0; border-radius: 14px; background: var(--accent); color: #fff; margin-top: 16px; }
   .btn.secondary { background: #2a2f39; color: var(--text); }
-  .btn.danger { background: transparent; color: var(--bad); border: 1px solid var(--bad); }
+
+  .banner { border-radius: 14px; padding: 14px 16px; margin-bottom: 14px; font-size: 15px; }
+  .banner.bad { background: rgba(255,90,95,.12); border: 1px solid var(--bad); color: #ffc9ca; }
+  .banner.info { background: #1a1d24; border: 1px dashed var(--line); color: var(--muted); }
   .verdict { border-radius: 16px; padding: 18px; margin-bottom: 14px; text-align: center; }
   .verdict .big { font-size: 28px; font-weight: 800; }
   .verdict .sub { font-size: 16px; margin-top: 4px; opacity: .95; }
+  .verdict .note { color: inherit; opacity: .9; }
   .v-ok { background: rgba(47,191,113,.15); border: 1px solid var(--ok); color: #bff0d4; }
   .v-ok .big { color: var(--ok); }
   .v-warn { background: rgba(245,179,1,.13); border: 1px solid var(--warn); color: #ffe7a3; }
   .v-warn .big { color: var(--warn); }
   .v-bad { background: rgba(255,90,95,.13); border: 1px solid var(--bad); color: #ffc9ca; }
   .v-bad .big { color: var(--bad); }
-  .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+  /* Barra del trayecto */
+  .trip-bar { margin: 6px 0 4px; }
+  .trip-bar .track { position: relative; height: 14px; background: #11141a; border-radius: 99px; overflow: hidden; }
+  .trip-bar .fill { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 99px; }
+  .trip-bar .goal { position: absolute; top: -4px; bottom: -4px; width: 3px; background: var(--text); border-radius: 2px; }
+  .trip-bar .labels { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); margin-top: 6px; }
+
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(95px, 1fr)); gap: 10px; }
   .stat { background: #11141a; border-radius: 12px; padding: 12px; }
   .stat .n { font-size: 24px; font-weight: 700; }
   .stat .l { font-size: 13px; color: var(--muted); }
@@ -66,42 +99,68 @@
   .trip .t2 { font-size: 13px; color: var(--muted); }
   .trip .rate { font-size: 20px; font-weight: 700; text-align: right; }
   .trip .del { background: none; border: 0; color: var(--muted); font-size: 22px; padding: 4px 0 4px 12px; }
+
+  .model { display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; padding: 14px; margin-bottom: 10px;
+    background: #11141a; border: 1px solid var(--line); border-radius: 14px; color: var(--text); font-size: 16px; }
+  .model.on { border-color: var(--accent); background: rgba(62,166,255,.08); }
+  .model .radio { flex: 0 0 22px; height: 22px; border-radius: 50%; border: 2px solid var(--muted); }
+  .model.on .radio { border-color: var(--accent); background: radial-gradient(var(--accent) 45%, transparent 50%); }
+  .model .m1 { font-weight: 600; }
+  .model .m2 { font-size: 13px; color: var(--muted); }
+
   nav { position: fixed; left: 0; right: 0; bottom: 0; display: flex; background: rgba(20,22,28,.96);
     border-top: 1px solid var(--line); padding-bottom: env(safe-area-inset-bottom); backdrop-filter: blur(10px); }
   nav button { flex: 1; background: none; border: 0; color: var(--muted); padding: 10px 0 12px; font-size: 12px; }
   nav button .i { display: block; font-size: 22px; margin-bottom: 2px; }
   nav button.on { color: var(--accent); }
   .toast { position: fixed; left: 50%; bottom: calc(90px + env(safe-area-inset-bottom)); transform: translateX(-50%);
-    background: var(--ok); color: #fff; padding: 10px 18px; border-radius: 99px; font-weight: 600; display: none; z-index: 10; }
+    background: var(--ok); color: #fff; padding: 10px 18px; border-radius: 99px; font-weight: 600; display: none; z-index: 10; white-space: nowrap; }
+  .toast.bad { background: var(--bad); }
 </style>
 </head>
 <body>
 <header>
   <h1 id="title">Calcular</h1>
-  <p>Segway Ninebot Max G3 · autonomía real</p>
+  <button class="model-chip" id="model-chip">🛴 <span id="model-name"></span> <b>Cambiar</b></button>
 </header>
 
 <main>
   <!-- ============ CALCULAR ============ -->
   <section class="view active" id="v-calc">
     <div class="card">
-      <div class="row">
-        <div>
-          <label for="c-bat">Batería ahora (%)</label>
-          <input id="c-bat" type="number" inputmode="numeric" min="1" max="100" placeholder="64">
-        </div>
-        <div>
-          <label for="c-km">Recorrido (km)</label>
-          <input id="c-km" type="number" inputmode="decimal" min="0" step="0.1" placeholder="29">
+      <div class="bigfield field">
+        <div class="ico" id="bat-ico"></div>
+        <div class="box">
+          <label for="c-bat">Batería ahora</label>
+          <div class="unit-wrap"><input id="c-bat" type="text" inputmode="decimal" placeholder="Ej. 64" autocomplete="off"><span class="unit">%</span></div>
+          <div class="hint">El porcentaje que marca la pantalla de la patineta.</div>
+          <div class="err" id="c-bat-err"></div>
         </div>
       </div>
-      <label>Modo</label>
-      <div class="seg" id="c-mode">
-        <button data-v="Drive" class="on">Drive</button>
-        <button data-v="Sport">Sport</button>
+      <div class="sep"></div>
+      <div class="bigfield field">
+        <div class="ico">
+          <svg width="40" height="40" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+            <circle cx="9" cy="31" r="4" stroke="#3ea6ff" stroke-width="3"/>
+            <path d="M31 13c0 5-6 11-6 11s-6-6-6-11a6 6 0 1 1 12 0Z" fill="#3ea6ff"/>
+            <circle cx="25" cy="13" r="2.2" fill="#11141a"/>
+            <path d="M13 31h9c4 0 4-5 0-5h-3c-4 0-4-5 0-5" stroke="#9aa3b2" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="1 4"/>
+          </svg>
+        </div>
+        <div class="box">
+          <label for="c-km">Distancia a recorrer</label>
+          <div class="unit-wrap"><input id="c-km" type="text" inputmode="decimal" placeholder="Ej. 29" autocomplete="off"><span class="unit">km</span></div>
+          <div class="hint">Los km que te faltan hasta tu destino.</div>
+          <div class="err" id="c-km-err"></div>
+        </div>
       </div>
-      <label for="c-res">Reserva para llegar con (%)</label>
-      <input id="c-res" type="number" inputmode="numeric" min="0" max="50" value="10">
+      <div class="sep"></div>
+      <label>Modo de manejo</label>
+      <div class="seg" id="c-mode"></div>
+      <label for="c-res">Quiero llegar con al menos</label>
+      <div class="unit-wrap"><input id="c-res" type="text" inputmode="decimal" value="10" autocomplete="off"><span class="unit">%</span></div>
+      <div class="hint">Reserva de seguridad. 10 % es un buen margen.</div>
+      <div class="err" id="c-res-err"></div>
     </div>
 
     <div id="c-out"></div>
@@ -112,31 +171,33 @@
     <div class="card">
       <div class="row">
         <div>
-          <label for="a-from">Batería al salir (%)</label>
-          <input id="a-from" type="number" inputmode="numeric" min="1" max="100">
+          <label for="a-from">🔋 Batería al salir</label>
+          <div class="unit-wrap"><input id="a-from" type="text" inputmode="decimal" autocomplete="off"><span class="unit">%</span></div>
+          <div class="err" id="a-from-err"></div>
         </div>
         <div>
-          <label for="a-to">Batería al llegar (%)</label>
-          <input id="a-to" type="number" inputmode="numeric" min="0" max="100">
+          <label for="a-to">🪫 Batería al llegar</label>
+          <div class="unit-wrap"><input id="a-to" type="text" inputmode="decimal" autocomplete="off"><span class="unit">%</span></div>
+          <div class="err" id="a-to-err"></div>
         </div>
       </div>
       <div class="row">
         <div>
-          <label for="a-km">Km recorridos</label>
-          <input id="a-km" type="number" inputmode="decimal" step="0.1" min="0">
+          <label for="a-km">📍 Km recorridos</label>
+          <div class="unit-wrap"><input id="a-km" type="text" inputmode="decimal" autocomplete="off"><span class="unit">km</span></div>
+          <div class="err" id="a-km-err"></div>
         </div>
         <div>
-          <label for="a-min">Tiempo (min, opcional)</label>
-          <input id="a-min" type="number" inputmode="decimal" step="0.1" min="0">
+          <label for="a-min">⏱️ Tiempo <small>(opcional)</small></label>
+          <div class="unit-wrap"><input id="a-min" type="text" inputmode="decimal" autocomplete="off"><span class="unit">min</span></div>
+          <div class="err" id="a-min-err"></div>
         </div>
       </div>
-      <label for="a-speed">Velocidad media (km/h, opcional)</label>
-      <input id="a-speed" type="number" inputmode="decimal" step="0.1" min="0" placeholder="Se calcula sola si pones el tiempo">
+      <label for="a-speed">💨 Velocidad media <small>(opcional)</small></label>
+      <div class="unit-wrap"><input id="a-speed" type="text" inputmode="decimal" placeholder="Se calcula con el tiempo" autocomplete="off"><span class="unit">km/h</span></div>
+      <div class="err" id="a-speed-err"></div>
       <label>Modo</label>
-      <div class="seg" id="a-mode">
-        <button data-v="Drive" class="on">Drive</button>
-        <button data-v="Sport">Sport</button>
-      </div>
+      <div class="seg" id="a-mode"></div>
       <label>Terreno</label>
       <div class="seg" id="a-terrain">
         <button data-v="plano" class="on">Plano</button>
@@ -155,8 +216,10 @@
         <button data-v="lluvia">Lluvia</button>
         <button data-v="frío">Frío</button>
       </div>
-      <label for="a-date">Fecha</label>
+      <label for="a-date">📅 Fecha</label>
       <input id="a-date" type="date">
+      <div class="err" id="a-date-err"></div>
+      <div class="err" id="a-form-err" style="font-size:15px;margin-top:14px"></div>
       <button class="btn" id="a-save">Guardar viaje</button>
     </div>
   </section>
@@ -173,10 +236,32 @@
     </div>
     <div class="card">
       <h2>Copia de seguridad</h2>
-      <p class="note" style="margin-top:0">Tus viajes se guardan solo en este iPhone. Guarda una copia de vez en cuando por si borras la app.</p>
+      <p class="note" style="margin-top:0">Tus viajes se guardan solo en este teléfono. Guarda una copia de vez en cuando por si borras la app.</p>
       <button class="btn secondary" id="b-export">Guardar copia</button>
       <button class="btn secondary" id="b-import">Restaurar copia</button>
       <input type="file" id="f-import" accept="application/json,.json" style="display:none">
+    </div>
+  </section>
+
+  <!-- ============ PATINETA ============ -->
+  <section class="view" id="v-model">
+    <div class="card">
+      <h2>Elige tu patineta</h2>
+      <div id="m-list"></div>
+    </div>
+    <div class="card" id="m-custom">
+      <h2>¿No está tu modelo? Créalo</h2>
+      <label for="m-name">Nombre</label>
+      <input id="m-name" type="text" placeholder="Ej. Mi patineta" autocomplete="off">
+      <div class="err" id="m-name-err"></div>
+      <label for="m-wh">Capacidad de la batería</label>
+      <div class="unit-wrap"><input id="m-wh" type="text" inputmode="decimal" placeholder="Ej. 474" autocomplete="off"><span class="unit">Wh</span></div>
+      <div class="hint">Aparece en la ficha técnica. Si solo ves voltios y Ah, multiplícalos (36 V × 10 Ah = 360 Wh).</div>
+      <div class="err" id="m-wh-err"></div>
+      <label for="m-vmax">Velocidad máxima</label>
+      <div class="unit-wrap"><input id="m-vmax" type="text" inputmode="decimal" placeholder="Ej. 25" autocomplete="off"><span class="unit">km/h</span></div>
+      <div class="err" id="m-vmax-err"></div>
+      <button class="btn" id="m-save">Guardar y usar este modelo</button>
     </div>
   </section>
 </main>
@@ -185,73 +270,89 @@
   <button data-view="calc" class="on"><span class="i">🔋</span>Calcular</button>
   <button data-view="add"><span class="i">➕</span>Registrar</button>
   <button data-view="trips"><span class="i">📋</span>Viajes</button>
+  <button data-view="model"><span class="i">🛴</span>Patineta</button>
 </nav>
 <div class="toast" id="toast"></div>
 
+<script src="models.js"></script>
 <script>
-/* ------------------------------------------------------------------
+/* ==================================================================
    DATOS
-   Viajes iniciales: los medidos a mano antes de tener la app.
-   ------------------------------------------------------------------ */
-const STORE = "g3-trips-v1";
-const SEED = [
-  { id: "s1", date: "2026-12-01", mode: "Sport", from: 90,  to: 65, km: 8.2,  speed: null, terrain: "plano", load: "morral", weather: "seco" },
-  { id: "s2", date: "2026-12-01", mode: "Drive", from: 65,  to: 51, km: 6.8,  speed: 17.7, terrain: "plano", load: "morral", weather: "seco" },
-  { id: "s3", date: "2026-12-02", mode: "Sport", from: 100, to: 77, km: 7.2,  speed: 29.5, terrain: "plano", load: "morral", weather: "seco" },
-  { id: "s4", date: "2026-12-02", mode: "Sport", from: 77,  to: 54, km: 6.9,  speed: 29.6, terrain: "plano", load: "morral", weather: "seco" },
-  { id: "s5", date: "2026-12-10", mode: "Sport", from: 64,  to: 22, km: 11.9, speed: 32.4, terrain: "plano", load: "morral", weather: "seco" },
-];
-// Valores de respaldo si un modo se queda sin viajes (% de batería por km).
-const DEFAULT_RATE = { Drive: 2.1, Sport: 3.2 };
-// Por debajo de este % la batería rinde menos.
-const LOW_ZONE = 40;
+   ================================================================== */
+const STORE = "g3-trips-v1";         // se mantiene para no perder viajes
+const LOW_ZONE = 40;                  // por debajo de este % la batería rinde menos
 const DEFAULT_LOW_FACTOR = 1.1;
+// Viajes medidos a mano antes de la app (Segway Max G3).
+const SEED = [
+  { id: "s1", model: "g3", date: "2026-12-01", mode: "Sport", from: 90,  to: 65, km: 8.2,  speed: null, terrain: "plano", load: "morral", weather: "seco" },
+  { id: "s2", model: "g3", date: "2026-12-01", mode: "Drive", from: 65,  to: 51, km: 6.8,  speed: 17.7, terrain: "plano", load: "morral", weather: "seco" },
+  { id: "s3", model: "g3", date: "2026-12-02", mode: "Sport", from: 100, to: 77, km: 7.2,  speed: 29.5, terrain: "plano", load: "morral", weather: "seco" },
+  { id: "s4", model: "g3", date: "2026-12-02", mode: "Sport", from: 77,  to: 54, km: 6.9,  speed: 29.6, terrain: "plano", load: "morral", weather: "seco" },
+  { id: "s5", model: "g3", date: "2026-12-10", mode: "Sport", from: 64,  to: 22, km: 11.9, speed: 32.4, terrain: "plano", load: "morral", weather: "seco" },
+];
 
+function readJSON(key, fallback) {
+  try { const v = localStorage.getItem(key); return v ? JSON.parse(v) : fallback; } catch (e) { return fallback; }
+}
 function loadTrips() {
-  try {
-    const raw = localStorage.getItem(STORE);
-    if (raw) return JSON.parse(raw);
-  } catch (e) {}
-  saveTrips(SEED);
-  return SEED.slice();
+  const t = readJSON(STORE, null);
+  if (!Array.isArray(t)) { saveTrips(SEED); return SEED.slice(); }
+  t.forEach(x => { if (!x.model) x.model = "g3"; });   // viajes de la versión anterior
+  return t;
 }
 function saveTrips(t) { localStorage.setItem(STORE, JSON.stringify(t)); }
 let trips = loadTrips();
 
-/* ------------------------------------------------------------------
-   MODELO
-   - Consumo por modo = % gastado / km, usando viajes en plano o mixto
-     que terminaron por encima de la zona baja.
-   - Factor de zona baja = cuánto más gasta un viaje que termina por
-     debajo del 40 % comparado con el consumo normal del mismo modo.
-   ------------------------------------------------------------------ */
-function model() {
-  const usable = trips.filter(t => t.terrain !== "subidas" && t.km > 0 && t.from > t.to);
+function allScooters() {
+  const list = window.SCOOTERS.slice();
+  const c = readJSON("custom-scooter", null);
+  if (c) list.push(c);
+  return list;
+}
+function currentScooter() {
+  const id = localStorage.getItem("scooter") || "g3";
+  return allScooters().find(s => s.id === id) || window.SCOOTERS[0];
+}
+let S = currentScooter();
+
+/* ==================================================================
+   MODELO DE CONSUMO
+   - Sin viajes: se estima con la velocidad media típica de cada modo
+     (≈70 % de la máxima) y la batería del modelo.
+   - Con viajes en plano/mixto: % gastado / km recorridos.
+   - Zona baja: cuánto más se gasta por debajo del 40 %.
+   ================================================================== */
+function estimatedRate(scooter, mode) {
+  const v = 0.7 * mode.max;                  // velocidad media típica
+  const whPerKm = 3.1 + 0.53 * v;            // ajustado con las mediciones de la G3
+  return whPerKm / scooter.battery * 100;    // % de batería por km
+}
+
+function model(scooter = S) {
+  const usable = trips.filter(t => t.model === scooter.id && t.terrain !== "subidas" && t.km > 0 && t.from > t.to);
   const out = { modes: {}, lowFactor: DEFAULT_LOW_FACTOR, lowTrips: 0 };
-  for (const mode of ["Drive", "Sport"]) {
-    const all = usable.filter(t => t.mode === mode);
+  for (const md of scooter.modes) {
+    const all = usable.filter(t => t.mode === md.name);
     let base = all.filter(t => t.to >= LOW_ZONE);
     if (!base.length) base = all;
     const pct = base.reduce((s, t) => s + (t.from - t.to), 0);
     const km = base.reduce((s, t) => s + t.km, 0);
     const speeds = all.filter(t => t.speed).map(t => t.speed);
-    out.modes[mode] = {
-      rate: km > 0 ? pct / km : DEFAULT_RATE[mode],
+    out.modes[md.name] = {
+      rate: km > 0 ? pct / km : estimatedRate(scooter, md),
       trips: all.length,
       km: all.reduce((s, t) => s + t.km, 0),
       speed: speeds.length ? speeds.reduce((a, b) => a + b, 0) / speeds.length : null,
-      fallback: km === 0,
+      estimated: km === 0,
     };
   }
-  // Factor de zona baja, aprendido de los viajes que bajaron del 40 %.
   const low = usable.filter(t => t.to < LOW_ZONE && t.from > LOW_ZONE);
   let real = 0, expected = 0;
   for (const t of low) {
     const m = out.modes[t.mode];
-    if (!m || m.fallback) continue;
-    const highPart = t.from - LOW_ZONE;              // % gastado por encima del 40
-    const kmHigh = highPart / m.rate;                 // km que debió hacer en esa parte
-    const kmLow = Math.max(t.km - kmHigh, 0.1);       // km hechos en la zona baja
+    if (!m || m.estimated) continue;
+    const kmHigh = (t.from - LOW_ZONE) / m.rate;
+    const kmLow = Math.max(t.km - kmHigh, 0.1);
     real += (LOW_ZONE - t.to) / kmLow;
     expected += m.rate;
     out.lowTrips++;
@@ -260,182 +361,274 @@ function model() {
   return out;
 }
 
-// % que se gasta para recorrer `km` saliendo con `bat` %.
 function batteryNeeded(bat, km, rate, f) {
   const kmHigh = bat > LOW_ZONE ? (bat - LOW_ZONE) / rate : 0;
   if (km <= kmHigh) return km * rate;
   return Math.max(bat - LOW_ZONE, 0) + (km - kmHigh) * rate * f;
 }
-// Km que se pueden recorrer desde `bat` % hasta quedar en `reserve` %.
 function rangeKm(bat, reserve, rate, f) {
   if (bat <= reserve) return 0;
   if (reserve >= LOW_ZONE) return (bat - reserve) / rate;
   const kmHigh = bat > LOW_ZONE ? (bat - LOW_ZONE) / rate : 0;
-  const lowStart = Math.min(bat, LOW_ZONE);
-  return kmHigh + (lowStart - reserve) / (rate * f);
+  return kmHigh + (Math.min(bat, LOW_ZONE) - reserve) / (rate * f);
 }
 
-/* ------------------------------------------------------------------
-   INTERFAZ
-   ------------------------------------------------------------------ */
+/* ==================================================================
+   UTILIDADES DE INTERFAZ
+   ================================================================== */
 const $ = id => document.getElementById(id);
 const fmt = (n, d = 1) => Number(n).toLocaleString("es-CO", { minimumFractionDigits: d, maximumFractionDigits: d });
-const segVal = id => $(id).querySelector("button.on").dataset.v;
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const segVal = id => { const b = $(id).querySelector("button.on"); return b ? b.dataset.v : null; };
 
-document.querySelectorAll(".seg").forEach(seg => {
-  seg.addEventListener("click", e => {
-    const b = e.target.closest("button"); if (!b) return;
-    seg.querySelectorAll("button").forEach(x => x.classList.remove("on"));
-    b.classList.add("on");
-    if (seg.id === "c-mode") calc();
-  });
+// Lee un número aceptando coma o punto. Devuelve NaN si no es número; null si está vacío.
+function num(id) {
+  const raw = $(id).value.trim().replace(",", ".");
+  if (raw === "") return null;
+  return /^-?\d*\.?\d+$/.test(raw) ? parseFloat(raw) : NaN;
+}
+// Marca o limpia el error de un campo.
+function setErr(id, msg) {
+  $(id).classList.toggle("invalid", !!msg);
+  const e = $(id + "-err");
+  if (e) { e.textContent = msg || ""; e.classList.toggle("show", !!msg); }
+  return !msg;
+}
+// Valida un número con rango. opts: {min, max, required, label, unit, integer}
+function check(id, o) {
+  const v = num(id);
+  if (v === null) return o.required ? { v, msg: `Escribe ${o.label}.` } : { v, msg: "" };
+  if (Number.isNaN(v)) return { v, msg: "Escribe solo números (por ejemplo 12,5)." };
+  if (v < o.min || v > o.max) return { v, msg: `Debe estar entre ${fmt(o.min, o.min % 1 ? 1 : 0)} y ${fmt(o.max, 0)} ${o.unit}.` };
+  return { v, msg: "" };
+}
+
+function renderModeSeg(id, selected) {
+  $(id).innerHTML = S.modes.map(m =>
+    `<button data-v="${esc(m.name)}" class="${m.name === selected ? "on" : ""}">${esc(m.name)}<small>hasta ${m.max} km/h</small></button>`).join("");
+}
+document.addEventListener("click", e => {
+  const b = e.target.closest(".seg button"); if (!b) return;
+  const seg = b.parentElement;
+  seg.querySelectorAll("button").forEach(x => x.classList.remove("on"));
+  b.classList.add("on");
+  if (seg.id === "c-mode") calc();
 });
 
-const TITLES = { calc: "Calcular", add: "Registrar viaje", trips: "Mis viajes" };
+const TITLES = { calc: "Calcular", add: "Registrar viaje", trips: "Mis viajes", model: "Patineta" };
 document.querySelectorAll("nav button").forEach(b => b.addEventListener("click", () => show(b.dataset.view)));
+$("model-chip").addEventListener("click", () => show("model"));
 function show(v) {
   document.querySelectorAll("nav button").forEach(x => x.classList.toggle("on", x.dataset.view === v));
   document.querySelectorAll("section.view").forEach(s => s.classList.toggle("active", s.id === "v-" + v));
   $("title").textContent = TITLES[v];
   if (v === "trips") renderTrips();
   if (v === "calc") calc();
+  if (v === "model") renderModels();
   window.scrollTo(0, 0);
 }
-
-function toast(msg) {
-  const t = $("toast"); t.textContent = msg; t.style.display = "block";
-  clearTimeout(t._h); t._h = setTimeout(() => t.style.display = "none", 1800);
+function toast(msg, bad) {
+  const t = $("toast"); t.textContent = msg; t.className = "toast" + (bad ? " bad" : ""); t.style.display = "block";
+  clearTimeout(t._h); t._h = setTimeout(() => t.style.display = "none", 2200);
 }
 
-/* ---------- Calcular ---------- */
-["c-bat", "c-km", "c-res"].forEach(id => $(id).addEventListener("input", () => { saveCalcInputs(); calc(); }));
+// Ícono de batería que se llena con el valor.
+function batteryIcon(p) {
+  const ok = p >= 0 && p <= 100;
+  const v = ok ? p : 0;
+  const color = !ok ? "#ff5a5f" : v > 50 ? "#2fbf71" : v > 20 ? "#f5b301" : "#ff5a5f";
+  const w = Math.round(22 * v / 100);
+  return `<svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true">
+    <rect x="13" y="6" width="18" height="34" rx="4" fill="none" stroke="${ok ? "#f2f4f7" : "#ff5a5f"}" stroke-width="3"/>
+    <rect x="18" y="2" width="8" height="5" rx="1.5" fill="${ok ? "#f2f4f7" : "#ff5a5f"}"/>
+    <rect x="16.5" y="${9.5 + (28 - Math.round(28 * v / 100))}" width="11" height="${Math.round(28 * v / 100)}" rx="2" fill="${color}"/>
+    ${ok ? "" : '<text x="22" y="29" text-anchor="middle" font-size="16" font-weight="700" fill="#ff5a5f">!</text>'}
+  </svg>`;
+}
+
+function updateHeader() { $("model-name").textContent = `${S.brand} ${S.name}`; }
+
+/* ==================================================================
+   CALCULAR
+   ================================================================== */
+["c-bat", "c-km", "c-res"].forEach(id => $(id).addEventListener("input", calc));
 function saveCalcInputs() {
-  localStorage.setItem("g3-calc", JSON.stringify({ bat: $("c-bat").value, km: $("c-km").value, res: $("c-res").value, mode: segVal("c-mode") }));
+  localStorage.setItem("calc-inputs", JSON.stringify({ bat: $("c-bat").value, km: $("c-km").value, res: $("c-res").value, mode: segVal("c-mode") }));
 }
-(function restoreCalc() {
-  try {
-    const c = JSON.parse(localStorage.getItem("g3-calc") || "{}");
-    if (c.bat) $("c-bat").value = c.bat;
-    if (c.km) $("c-km").value = c.km;
-    if (c.res) $("c-res").value = c.res;
-    if (c.mode) $("c-mode").querySelectorAll("button").forEach(b => b.classList.toggle("on", b.dataset.v === c.mode));
-  } catch (e) {}
-})();
+function restoreCalc() {
+  const c = readJSON("calc-inputs", {});
+  if (c.bat) $("c-bat").value = c.bat;
+  if (c.km) $("c-km").value = c.km;
+  if (c.res !== undefined && c.res !== "") $("c-res").value = c.res;
+  const mode = S.modes.some(m => m.name === c.mode) ? c.mode : S.defaultMode;
+  renderModeSeg("c-mode", mode);
+}
 
 function calc() {
   saveCalcInputs();
-  const bat = parseFloat($("c-bat").value);
-  const km = parseFloat($("c-km").value);
-  const res = parseFloat($("c-res").value) || 0;
+  const bat = check("c-bat", { min: 1, max: 100, label: "tu batería actual", unit: "%" });
+  const km = check("c-km", { min: 0.1, max: 300, label: "la distancia", unit: "km" });
+  let res = check("c-res", { min: 0, max: 50, required: true, label: "la reserva", unit: "%" });
+  if (!res.msg && !bat.msg && bat.v !== null && res.v >= bat.v) res.msg = `La reserva tiene que ser menor que tu batería (${fmt(bat.v, 0)} %).`;
+  setErr("c-bat", bat.msg); setErr("c-km", km.msg); setErr("c-res", res.msg);
+  $("bat-ico").innerHTML = batteryIcon(bat.msg ? -1 : (bat.v ?? 0));
+
+  const out = $("c-out");
+  const errors = [bat, km, res].filter(x => x.msg).length;
+  if (errors) {
+    out.innerHTML = `<div class="banner bad">⚠️ Corrige ${errors === 1 ? "el campo marcado" : "los campos marcados"} en rojo para ver el resultado.</div>`;
+    return;
+  }
   const mode = segVal("c-mode");
   const M = model();
   const m = M.modes[mode];
   const f = M.lowFactor;
-  const out = $("c-out");
+  const r = res.v;
 
-  if (!(bat > 0 && bat <= 100)) {
-    out.innerHTML = `<div class="card"><p class="note" style="margin:0">Escribe tu batería actual para ver cuántos km te quedan.</p></div>` + rangeCard(null, res, M);
+  if (bat.v === null) {
+    out.innerHTML = `<div class="banner info">👆 Escribe tu batería actual y la distancia para saber si alcanzas.</div>` + rangeCard(null, r, M);
     return;
   }
-
   let html = "";
-  if (km > 0) {
-    const need = batteryNeeded(bat, km, m.rate, f);
-    const arrive = bat - need;
+  if (km.v === null) {
+    html += `<div class="banner info">👆 Escribe la distancia para saber si alcanzas.</div>`;
+  } else {
+    const need = batteryNeeded(bat.v, km.v, m.rate, f);
+    const arrive = bat.v - need;
+    const maxKm = rangeKm(bat.v, 0, m.rate, f);
     let cls, big, sub;
-    if (arrive >= res + 5) { cls = "v-ok"; big = "✅ Alcanzas"; sub = `Llegas con unos <b>${Math.round(arrive)} %</b>`; }
-    else if (arrive >= res) { cls = "v-warn"; big = "⚠️ Justo"; sub = `Llegas con unos <b>${Math.round(arrive)} %</b>. Poco margen.`; }
-    else if (arrive > 0) { cls = "v-bad"; big = "❌ No alcanzas con reserva"; sub = `Llegarías con unos <b>${Math.round(arrive)} %</b>, menos de tu reserva de ${res} %.`; }
-    else { cls = "v-bad"; big = "❌ No alcanzas"; sub = `Te quedas sin batería hacia el <b>km ${fmt(rangeKm(bat, 0, m.rate, f))}</b>.`; }
+    if (arrive >= r + 5) { cls = "v-ok"; big = "✅ Alcanzas"; sub = `Llegas con unos <b>${Math.round(arrive)} %</b>.`; }
+    else if (arrive >= r) { cls = "v-warn"; big = "⚠️ Justo"; sub = `Llegas con unos <b>${Math.round(arrive)} %</b>. Poco margen.`; }
+    else if (arrive > 0) { cls = "v-bad"; big = "❌ No alcanzas con reserva"; sub = `Llegarías con unos <b>${Math.round(arrive)} %</b>, menos de tu reserva de ${fmt(r, 0)} %.`; }
+    else { cls = "v-bad"; big = "❌ No alcanzas"; sub = `Te quedas sin batería hacia el <b>km ${fmt(maxKm)}</b>.`; }
 
-    // Sugerencia con el otro modo
-    const other = mode === "Sport" ? "Drive" : "Sport";
-    const mo = M.modes[other];
-    const arriveOther = bat - batteryNeeded(bat, km, mo.rate, f);
+    // Consejo con otro modo más económico
     let tip = "";
-    if (arrive < res + 5 && other === "Drive") {
-      tip = arriveOther >= res
-        ? `<div class="note">En <b>Drive</b> llegarías con unos ${Math.round(arriveOther)} %.</div>`
-        : `<div class="note">Ni en Drive alcanza (llegarías con ${Math.round(arriveOther)} %). Mejor carga antes.</div>`;
+    if (arrive < r + 5) {
+      const idx = S.modes.findIndex(x => x.name === mode);
+      const cheaper = S.modes.slice(0, idx).reverse();
+      const alt = cheaper.find(x => bat.v - batteryNeeded(bat.v, km.v, M.modes[x.name].rate, f) >= r);
+      if (alt) tip = `<div class="note">💡 En <b>${esc(alt.name)}</b> llegarías con unos ${Math.round(bat.v - batteryNeeded(bat.v, km.v, M.modes[alt.name].rate, f))} %.</div>`;
+      else tip = `<div class="note">💡 Ni en el modo más económico alcanza con tu reserva. Mejor carga antes de salir.</div>`;
     }
-    html += `<div class="verdict ${cls}"><div class="big">${big}</div><div class="sub">Gastas unos <b>${Math.round(need)} %</b> en ${fmt(km)} km. ${sub}</div>${tip}</div>`;
 
-    // Puntos de control
+    // Barra: cuánto del trayecto cubre la batería
+    const goalPos = Math.min(km.v / Math.max(maxKm, km.v), 1);
+    const barColor = cls === "v-ok" ? "var(--ok)" : cls === "v-warn" ? "var(--warn)" : "var(--bad)";
+    const bar = `<div class="trip-bar"><div class="track">
+        <div class="fill" style="width:${Math.min(maxKm / Math.max(maxKm, km.v), 1) * 100}%;background:${barColor}"></div>
+        <div class="goal" style="left:calc(${goalPos * 100}% - 2px)"></div></div>
+        <div class="labels"><span>Salida</span><span>Tu destino: ${fmt(km.v)} km · batería hasta ${fmt(maxKm)} km</span></div></div>`;
+
+    html += `<div class="verdict ${cls}"><div class="big">${big}</div>
+      <div class="sub">Gastas unos <b>${Math.round(need)} %</b> en ${fmt(km.v)} km. ${sub}</div>${bar}${tip}</div>`;
+
     if (arrive > 0) {
       let rows = "";
       for (const p of [0.25, 0.5, 0.75]) {
-        const k = km * p;
-        rows += `<tr><td>km ${fmt(k)}</td><td><b>${Math.round(bat - batteryNeeded(bat, k, m.rate, f))} %</b> o más</td></tr>`;
+        const k = km.v * p;
+        rows += `<tr><td>km ${fmt(k)}</td><td><b>${Math.round(bat.v - batteryNeeded(bat.v, k, m.rate, f))} %</b> o más</td></tr>`;
       }
-      html += `<div class="card"><h2>Puntos de control en ${mode}</h2>
+      html += `<div class="card"><h2>Puntos de control en ${esc(mode)}</h2>
         <table><tr><th>Cuando vayas en</th><th>Deberías tener</th></tr>${rows}</table>
-        <p class="note">Si vas por debajo, baja la velocidad o cambia a Drive.</p></div>`;
+        <p class="note">Si vas por debajo, baja la velocidad o cambia a un modo más económico.</p></div>`;
     }
   }
-  html += rangeCard(bat, res, M);
+  html += rangeCard(bat.v, r, M);
   out.innerHTML = html;
 }
 
 function rangeCard(bat, res, M) {
   const b = bat || 100;
-  let cells = "";
-  for (const mode of ["Drive", "Sport"]) {
-    const m = M.modes[mode];
+  const cells = S.modes.map(md => {
+    const m = M.modes[md.name];
     const r = rangeKm(b, res, m.rate, M.lowFactor);
-    const weak = m.trips < 3 || m.km < 20;
-    cells += `<div class="stat"><div class="n">${fmt(r, 0)} km</div><div class="l">${mode} · ${fmt(m.rate)} %/km${weak ? ' <span class="pill low">pocos datos</span>' : ""}</div></div>`;
-  }
-  const title = bat ? `Con ${b} % llegando con ${res} %` : `Con batería llena llegando con ${res} %`;
+    const tag = m.estimated ? ' <span class="pill low">estimado</span>' : (m.trips < 3 || m.km < 20) ? ' <span class="pill low">pocos datos</span>' : "";
+    return `<div class="stat"><div class="n">${fmt(r, 0)} km</div><div class="l">${esc(md.name)} · ${fmt(m.rate)} %/km${tag}</div></div>`;
+  }).join("");
+  const title = bat ? `Con ${fmt(b, 0)} % llegando con ${fmt(res, 0)} %` : `Con batería llena llegando con ${fmt(res, 0)} %`;
+  const anyEst = S.modes.some(md => M.modes[md.name].estimated);
   return `<div class="card"><h2>${title}</h2><div class="stats">${cells}</div>
-    <p class="note">Por debajo del ${LOW_ZONE} % la batería rinde menos: la app cuenta un ${fmt((M.lowFactor - 1) * 100, 0)} % más de gasto en esa zona.</p></div>`;
+    <p class="note">Por debajo del ${LOW_ZONE} % la batería rinde menos: se cuenta un ${fmt((M.lowFactor - 1) * 100, 0)} % más de gasto en esa zona.
+    ${anyEst ? "Los modos “estimado” todavía no tienen viajes: registra algunos para que el cálculo sea tuyo." : ""}</p></div>`;
 }
 
-/* ---------- Registrar ---------- */
-$("a-date").value = new Date().toLocaleDateString("en-CA");
-$("a-min").addEventListener("input", () => {
-  const km = parseFloat($("a-km").value), min = parseFloat($("a-min").value);
-  if (km > 0 && min > 0) $("a-speed").value = (km / (min / 60)).toFixed(1);
-});
-$("a-km").addEventListener("input", () => $("a-min").dispatchEvent(new Event("input")));
+/* ==================================================================
+   REGISTRAR
+   ================================================================== */
+const today = () => new Date().toLocaleDateString("en-CA");
+$("a-date").value = today();
+$("a-date").max = today();
+function autoSpeed() {
+  const km = num("a-km"), min = num("a-min");
+  if (km > 0 && min > 0) $("a-speed").value = fmt(km / (min / 60)).replace(".", "");
+}
+$("a-min").addEventListener("input", autoSpeed);
+$("a-km").addEventListener("input", autoSpeed);
+// Al escribir, quita el rojo del campo.
+["a-from", "a-to", "a-km", "a-min", "a-speed", "a-date"].forEach(id => $(id).addEventListener("input", () => { setErr(id, ""); $("a-form-err").classList.remove("show"); }));
 
 $("a-save").addEventListener("click", () => {
-  const from = parseFloat($("a-from").value), to = parseFloat($("a-to").value), km = parseFloat($("a-km").value);
-  if (!(from > 0 && from <= 100)) return alert("Revisa la batería al salir.");
-  if (!(to >= 0 && to < from)) return alert("La batería al llegar debe ser menor que al salir.");
-  if (!(km > 0)) return alert("Escribe los km recorridos.");
-  const speed = parseFloat($("a-speed").value) || null;
+  const maxV = Math.max(...S.modes.map(m => m.max));
+  const from = check("a-from", { min: 1, max: 100, required: true, label: "la batería al salir", unit: "%" });
+  const to = check("a-to", { min: 0, max: 100, required: true, label: "la batería al llegar", unit: "%" });
+  const km = check("a-km", { min: 0.1, max: 300, required: true, label: "los km recorridos", unit: "km" });
+  const min = check("a-min", { min: 1, max: 900, label: "el tiempo", unit: "min" });
+  const speed = check("a-speed", { min: 1, max: maxV + 10, label: "la velocidad", unit: "km/h" });
+  if (!from.msg && !to.msg && to.v >= from.v) to.msg = "Tiene que ser menor que la batería al salir.";
+  let dateMsg = "";
+  if (!$("a-date").value) dateMsg = "Elige la fecha.";
+  else if ($("a-date").value > today()) dateMsg = "La fecha no puede ser futura.";
+
+  setErr("a-from", from.msg); setErr("a-to", to.msg); setErr("a-km", km.msg);
+  setErr("a-min", min.msg); setErr("a-speed", speed.msg); setErr("a-date", dateMsg);
+
+  let formMsg = "";
+  const bad = [from, to, km, min, speed].filter(x => x.msg).length + (dateMsg ? 1 : 0);
+  if (bad) formMsg = `⚠️ Revisa ${bad === 1 ? "el campo marcado" : "los " + bad + " campos marcados"} en rojo.`;
+  else {
+    // ¿Los datos tienen sentido juntos?
+    const rate = (from.v - to.v) / km.v;
+    const est = estimatedRate(S, S.modes[S.modes.length - 1]);
+    if (rate > est * 4) formMsg = `⚠️ ${fmt(from.v - to.v, 0)} % en ${fmt(km.v)} km es un gasto muy alto (${fmt(rate)} %/km). Revisa la batería y los km.`;
+    else if (rate < est / 6) formMsg = `⚠️ ${fmt(from.v - to.v, 0)} % en ${fmt(km.v)} km es un gasto muy bajo (${fmt(rate, 2)} %/km). Revisa la batería y los km.`;
+    if (formMsg) { setErr("a-km", " "); }
+  }
+  const fe = $("a-form-err"); fe.textContent = formMsg; fe.classList.toggle("show", !!formMsg);
+  if (formMsg) { toast("Revisa los datos", true); return; }
+
   const trip = {
-    id: "t" + Date.now(), date: $("a-date").value, mode: segVal("a-mode"),
-    from, to, km, speed, terrain: segVal("a-terrain"), load: segVal("a-load"), weather: segVal("a-weather"),
+    id: "t" + Date.now(), model: S.id, date: $("a-date").value, mode: segVal("a-mode"),
+    from: from.v, to: to.v, km: km.v,
+    speed: speed.v || (min.v ? +(km.v / (min.v / 60)).toFixed(1) : null),
+    terrain: segVal("a-terrain"), load: segVal("a-load"), weather: segVal("a-weather"),
   };
   trips.push(trip); saveTrips(trips);
-  ["a-from", "a-to", "a-km", "a-min", "a-speed"].forEach(id => $(id).value = "");
-  toast(`Guardado: ${fmt((from - to) / km)} %/km`);
+  ["a-from", "a-to", "a-km", "a-min", "a-speed"].forEach(id => { $(id).value = ""; setErr(id, ""); });
+  toast(`Guardado: ${fmt((trip.from - trip.to) / trip.km)} %/km`);
   show("trips");
 });
 
-/* ---------- Viajes ---------- */
+/* ==================================================================
+   VIAJES
+   ================================================================== */
 function renderTrips() {
   const M = model();
-  let rows = "";
-  for (const mode of ["Drive", "Sport"]) {
-    const m = M.modes[mode];
-    rows += `<tr><td><b>${mode}</b></td><td>${m.speed ? fmt(m.speed, 0) + " km/h" : "—"}</td><td>${fmt(m.rate)} %</td><td>${fmt(rangeKm(100, 0, m.rate, M.lowFactor), 0)} km</td><td>${m.trips}</td></tr>`;
-  }
+  const rows = S.modes.map(md => {
+    const m = M.modes[md.name];
+    return `<tr><td><b>${esc(md.name)}</b></td><td>${m.speed ? fmt(m.speed, 0) + " km/h" : "—"}</td><td>${fmt(m.rate)} %${m.estimated ? "*" : ""}</td><td>${fmt(rangeKm(100, 0, m.rate, M.lowFactor), 0)} km</td><td>${m.trips}</td></tr>`;
+  }).join("");
   $("t-model").innerHTML = `<table><tr><th>Modo</th><th>Vel. media</th><th>%/km</th><th>Con 100 %</th><th>Viajes</th></tr>${rows}</table>
-    <p class="note">Zona baja (menos de ${LOW_ZONE} %): +${fmt((M.lowFactor - 1) * 100, 0)} % de gasto, ${M.lowTrips ? "aprendido de " + M.lowTrips + " viaje(s)" : "valor estimado"}.
+    <p class="note">* Estimado: aún no hay viajes en ese modo.<br>Zona baja (menos de ${LOW_ZONE} %): +${fmt((M.lowFactor - 1) * 100, 0)} % de gasto, ${M.lowTrips ? "aprendido de " + M.lowTrips + " viaje(s)" : "valor estimado"}.
     Los viajes con subidas se guardan pero no cuentan en el cálculo.</p>`;
 
-  const list = trips.slice().sort((a, b) => (b.date || "").localeCompare(a.date || ""));
-  $("t-list").innerHTML = list.length ? list.map(t => {
-    const rate = (t.from - t.to) / t.km;
-    return `<div class="trip">
-      <div><div class="t1">${t.mode} · ${fmt(t.km)} km <span class="pill">${t.terrain}</span></div>
-        <div class="t2">${t.date || ""} · ${t.from} → ${t.to} %${t.speed ? " · " + fmt(t.speed) + " km/h" : ""}</div></div>
-      <div style="display:flex;align-items:center"><div class="rate">${fmt(rate)}<span class="t2"> %/km</span></div>
-        <button class="del" data-id="${t.id}" aria-label="Borrar">✕</button></div>
-    </div>`;
-  }).join("") : `<p class="note">Aún no hay viajes.</p>`;
+  const list = trips.filter(t => t.model === S.id).sort((a, b) => (b.date || "").localeCompare(a.date || ""));
+  $("t-list").innerHTML = list.length ? list.map(t => `<div class="trip">
+      <div><div class="t1">${esc(t.mode)} · ${fmt(t.km)} km <span class="pill">${esc(t.terrain)}</span></div>
+        <div class="t2">${esc(t.date || "")} · ${fmt(t.from, 0)} → ${fmt(t.to, 0)} %${t.speed ? " · " + fmt(t.speed) + " km/h" : ""}</div></div>
+      <div style="display:flex;align-items:center"><div class="rate">${fmt((t.from - t.to) / t.km)}<span class="t2"> %/km</span></div>
+        <button class="del" data-id="${esc(t.id)}" aria-label="Borrar">✕</button></div>
+    </div>`).join("") : `<p class="note">Aún no hay viajes con esta patineta. Regístralos en ➕ Registrar.</p>`;
 }
 $("t-list").addEventListener("click", e => {
   const b = e.target.closest(".del"); if (!b) return;
@@ -444,26 +637,83 @@ $("t-list").addEventListener("click", e => {
 });
 
 $("b-export").addEventListener("click", async () => {
-  const name = `viajes-g3-${new Date().toLocaleDateString("en-CA")}.json`;
-  const file = new File([JSON.stringify(trips, null, 2)], name, { type: "application/json" });
+  const name = `viajes-patineta-${today()}.json`;
+  const data = { version: 2, trips, custom: readJSON("custom-scooter", null) };
+  const file = new File([JSON.stringify(data, null, 2)], name, { type: "application/json" });
   if (navigator.canShare && navigator.canShare({ files: [file] })) {
-    try { await navigator.share({ files: [file], title: "Copia de viajes G3" }); } catch (e) {}
+    try { await navigator.share({ files: [file], title: "Copia de viajes" }); } catch (e) {}
   } else {
     const a = document.createElement("a"); a.href = URL.createObjectURL(file); a.download = name; a.click();
   }
 });
 $("b-import").addEventListener("click", () => $("f-import").click());
 $("f-import").addEventListener("change", async e => {
-  const f = e.target.files[0]; if (!f) return;
+  const file = e.target.files[0]; if (!file) return;
   try {
-    const data = JSON.parse(await f.text());
-    if (!Array.isArray(data)) throw 0;
-    if (!confirm(`Restaurar ${data.length} viajes? Reemplaza los actuales.`)) return;
-    trips = data; saveTrips(trips); renderTrips(); toast("Copia restaurada");
-  } catch (err) { alert("Ese archivo no es una copia válida."); }
+    const data = JSON.parse(await file.text());
+    const list = Array.isArray(data) ? data : data.trips;
+    if (!Array.isArray(list)) throw 0;
+    if (!confirm(`¿Restaurar ${list.length} viajes? Reemplaza los actuales.`)) return;
+    list.forEach(x => { if (!x.model) x.model = "g3"; });
+    trips = list; saveTrips(trips);
+    if (data.custom) localStorage.setItem("custom-scooter", JSON.stringify(data.custom));
+    renderTrips(); toast("Copia restaurada");
+  } catch (err) { toast("Ese archivo no es una copia válida", true); }
   e.target.value = "";
 });
 
+/* ==================================================================
+   PATINETA
+   ================================================================== */
+function renderModels() {
+  $("m-list").innerHTML = allScooters().map(s => {
+    const n = trips.filter(t => t.model === s.id).length;
+    return `<button class="model ${s.id === S.id ? "on" : ""}" data-id="${esc(s.id)}"><span class="radio"></span>
+      <span><div class="m1">${esc(s.brand)} ${esc(s.name)}</div>
+      <div class="m2">${s.battery} Wh · hasta ${Math.max(...s.modes.map(m => m.max))} km/h${s.range ? " · anuncia " + s.range + " km" : ""} · ${n} viaje${n === 1 ? "" : "s"}</div></span></button>`;
+  }).join("");
+  const c = readJSON("custom-scooter", null);
+  if (c) { $("m-name").value = c.name; $("m-wh").value = c.battery; $("m-vmax").value = Math.max(...c.modes.map(m => m.max)); }
+}
+$("m-list").addEventListener("click", e => {
+  const b = e.target.closest(".model"); if (!b) return;
+  selectScooter(b.dataset.id);
+  toast(`Usando ${S.brand} ${S.name}`);
+  show("calc");
+});
+function selectScooter(id) {
+  localStorage.setItem("scooter", id);
+  S = currentScooter();
+  updateHeader();
+  renderModeSeg("c-mode", S.defaultMode);
+  renderModeSeg("a-mode", S.defaultMode);
+}
+["m-name", "m-wh", "m-vmax"].forEach(id => $(id).addEventListener("input", () => setErr(id, "")));
+$("m-save").addEventListener("click", () => {
+  const name = $("m-name").value.trim();
+  const wh = check("m-wh", { min: 100, max: 5000, required: true, label: "la capacidad de la batería", unit: "Wh" });
+  const vmax = check("m-vmax", { min: 10, max: 120, required: true, label: "la velocidad máxima", unit: "km/h" });
+  const okName = setErr("m-name", name ? (name.length > 30 ? "Máximo 30 letras." : "") : "Escribe un nombre.");
+  const ok = [setErr("m-wh", wh.msg), setErr("m-vmax", vmax.msg), okName].every(Boolean);
+  if (!ok) { toast("Revisa los campos en rojo", true); return; }
+  const v = vmax.v;
+  const custom = {
+    id: "custom", brand: "Personalizada:", name, battery: wh.v, range: null,
+    modes: [{ name: "Eco", max: Math.round(v * 0.6) }, { name: "Drive", max: Math.round(v * 0.8) }, { name: "Sport", max: Math.round(v) }],
+    defaultMode: "Drive",
+  };
+  localStorage.setItem("custom-scooter", JSON.stringify(custom));
+  selectScooter("custom");
+  toast("Modelo guardado");
+  show("calc");
+});
+
+/* ==================================================================
+   INICIO
+   ================================================================== */
+updateHeader();
+restoreCalc();
+renderModeSeg("a-mode", S.defaultMode);
 calc();
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
 </script>
