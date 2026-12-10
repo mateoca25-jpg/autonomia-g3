@@ -84,9 +84,14 @@
   .trip-bar .labels { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); margin-top: 6px; }
 
   .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(95px, 1fr)); gap: 10px; }
-  .stat { background: #11141a; border-radius: 12px; padding: 12px; }
-  .stat .n { font-size: 24px; font-weight: 700; }
-  .stat .l { font-size: 13px; color: var(--muted); }
+  .card h2.h { color: var(--text); font-size: 19px; margin-bottom: 4px; }
+  .stat { background: #11141a; border: 1px solid var(--line); border-radius: 12px; padding: 12px 8px; text-align: center; color: var(--text); font: inherit; }
+  .stat.on { border-color: var(--accent); background: rgba(62,166,255,.1); }
+  .stat .m { font-size: 14px; color: var(--muted); font-weight: 600; }
+  .stat.on .m { color: var(--accent); }
+  .stat .n { font-size: 26px; font-weight: 800; margin: 2px 0; }
+  .stat .c { font-size: 11px; color: var(--ok); }
+  .stat .c.low { color: var(--warn); }
   table { width: 100%; border-collapse: collapse; font-size: 15px; }
   th, td { text-align: left; padding: 8px 4px; border-bottom: 1px solid var(--line); }
   th { color: var(--muted); font-weight: 600; font-size: 13px; }
@@ -540,17 +545,20 @@ function calc() {
 
 function rangeCard(bat, res, M) {
   const b = bat || 100;
+  const cur = segVal("c-mode");
   const cells = S.modes.map(md => {
     const m = M.modes[md.name];
     const r = rangeKm(b, res, m.rate, M.lowFactor);
-    const tag = m.estimated ? ' <span class="pill low">estimado</span>' : (m.trips < 3 || m.km < 20) ? ' <span class="pill low">pocos datos</span>' : "";
-    return `<div class="stat"><div class="n">${fmt(r, 0)} km</div><div class="l">${esc(md.name)} · ${fmt(m.rate)} %/km${tag}</div></div>`;
+    const conf = m.estimated ? ["Aproximado", "low"] : (m.trips < 3 || m.km < 20) ? ["Pocos viajes", "low"] : ["Con tus viajes", "ok"];
+    return `<button class="stat ${md.name === cur ? "on" : ""}" data-mode="${esc(md.name)}">
+      <div class="m">${esc(md.name)}</div><div class="n">${fmt(r, 0)} km</div>
+      <div class="c ${conf[1]}">${conf[0]}</div></button>`;
   }).join("");
-  const title = bat ? `Con ${fmt(b, 0)} % llegando con ${fmt(res, 0)} %` : `Con batería llena llegando con ${fmt(res, 0)} %`;
-  const anyEst = S.modes.some(md => M.modes[md.name].estimated);
-  return `<div class="card"><h2>${title}</h2><div class="stats">${cells}</div>
-    <p class="note">Por debajo del ${LOW_ZONE} % la batería rinde menos: se cuenta un ${fmt((M.lowFactor - 1) * 100, 0)} % más de gasto en esa zona.
-    ${anyEst ? "Los modos “estimado” todavía no tienen viajes: registra algunos para que el cálculo sea tuyo." : ""}</p></div>`;
+  const title = bat ? `¿Hasta dónde llegas con ${fmt(b, 0)} %?` : "¿Hasta dónde llegas con la batería llena?";
+  return `<div class="card"><h2 class="h">${title}</h2>
+    <p class="note" style="margin:0 0 12px">Kilómetros que puedes recorrer en cada modo antes de bajar a tu reserva del ${fmt(res, 0)} %. Toca un modo para usarlo en el cálculo.</p>
+    <div class="stats">${cells}</div>
+    <p class="note">“Aproximado” y “Pocos viajes” se vuelven más precisos a medida que registras viajes en ese modo.</p></div>`;
 }
 
 /* ==================================================================
@@ -630,6 +638,11 @@ function renderTrips() {
         <button class="del" data-id="${esc(t.id)}" aria-label="Borrar">✕</button></div>
     </div>`).join("") : `<p class="note">Aún no hay viajes con esta patineta. Regístralos en ➕ Registrar.</p>`;
 }
+$("c-out").addEventListener("click", e => {
+  const b = e.target.closest(".stat[data-mode]"); if (!b) return;
+  renderModeSeg("c-mode", b.dataset.mode); calc();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+});
 $("t-list").addEventListener("click", e => {
   const b = e.target.closest(".del"); if (!b) return;
   if (!confirm("¿Borrar este viaje?")) return;
